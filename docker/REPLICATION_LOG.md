@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/bench.cpp, docker/check_traj.py, docker/compare_paper.py, docker/plot_headless.py, docker/Dockerfile.cpc, docker/cpc/run_cpc.py
 base_image: ubuntu:20.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (5 waypoint maps in config/waypoints)
 demo: upstream race example + headless plots, then 5 paper maps x {PMMequal, LTD} x {g=0, g} + LTD w/ drag on HEAD and paper-era (3b247c8) builds, independent constraint check, comparison with paper Tables I/II
 run_command: docker build --progress=plain -t osrr/ctu-mrs__pmm_uav_planner:demo . && docker run --rm --name osrr_pmm -v $PWD/out:/out osrr/ctu-mrs__pmm_uav_planner:demo
 result: success
 result_detail: all 25 HEAD trajectories pass independent check (waypoints hit, thrust norm <= a_max, 99.9% mean thrust use); paper-era build matches Table II LTD durations within 1.52% (race 16.53 vs 16.48 s), c.t. 0.7-6.6 ms vs paper 0.6-6.2 ms; HEAD up to 7% faster on cuboid; CPC baseline ran but converged to poor local minima (cuboid 30.3 s vs paper 5.89 s)
-fixes: no Dockerfile upstream (added); Ubuntu 20.04 matplotlib 3.1 lacks Axes3D computed_zorder -> pip matplotlib 3.7.5; plotting scripts call plt.show -> Agg wrapper saving PNG; HEAD differs from paper results -> paper-era commit 3b247c8 also built for comparison; CPC baseline: Pillow pinned to 8.2.0 (newer Pillow breaks with numpy 1.20)
+fixes: "no Dockerfile upstream (added); Ubuntu 20.04 matplotlib 3.1 lacks Axes3D computed_zorder -> pip matplotlib 3.7.5; plotting scripts call plt.show -> Agg wrapper saving PNG; HEAD differs from paper results -> paper-era commit 3b247c8 also built for comparison; CPC baseline: Pillow pinned to 8.2.0 (newer Pillow breaks with numpy 1.20)"
 image_size: 637 MB (demo), 557 MB (cpc baseline)
 build_minutes: 2 (demo) + 1.5 (cpc)
 work_minutes: 60
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
