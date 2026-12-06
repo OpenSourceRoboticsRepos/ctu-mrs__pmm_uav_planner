@@ -121,7 +121,8 @@ hypotrochoid        5.08ms  5.26ms |  16.13s    9720s | 16.48s 193.0ms |  -3.4%,
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2024/repos/ctu-mrs__pmm_uav_planner
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ctu-mrs__pmm_uav_planner.git
+cd ctu-mrs__pmm_uav_planner
 docker build --progress=plain -t osrr/ctu-mrs__pmm_uav_planner:demo .
 docker run --rm --name osrr_pmm -v $PWD/out:/out osrr/ctu-mrs__pmm_uav_planner:demo
 # baseline CPC (slow, minutes to hours):
