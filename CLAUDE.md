@@ -66,3 +66,10 @@ docker run --rm --name osrr_pmm_cpc -v $PWD/out:/out osrr/ctu-mrs__pmm_uav_plann
 ```
 `bench` usage: `bench <planner.yaml> <waypoints.yaml> equal|ltd|ltd_drag g0|g <out.csv|->`.
 Note `-march=native`: the image is tuned to the CPU of the build host.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/ctu-mrs__pmm_uav_planner:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/ctu-mrs__pmm_uav_planner:demo osrr/ctu-mrs__pmm_uav_planner:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
